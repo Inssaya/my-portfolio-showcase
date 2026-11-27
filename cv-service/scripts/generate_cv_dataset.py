@@ -48,6 +48,9 @@ LAST = ["Benali", "El Idrissi", "Tazi", "Alaoui", "Berrada", "Chraibi", "Lahlou"
         "El Fassi", "Rhazi", "Belkadi", "Sebti", "Guessous", "Tahiri", "Lamrani", "Bouzid", "Jabri", "Hajji",
         "Mernissi", "Filali", "Ziani", "Ghazali", "Daoudi", "Kabbaj", "Sqalli", "Boukhari", "El Mahdi", "Iraqi",
         "Moussaoui", "Rifai", "Karimi", "Lakhdar", "Bensouda", "Temsamani", "Azzouzi", "Oukhouya", "Merini", "Hamdaoui"]
+FIN_SCHOOLS = [("Master's in Finance", "ISCAE"), ("Master's in Financial Engineering", "Université Mohammed V"),
+               ("Master's in Accounting, Audit & Finance", "ENCG"), ("Master's in Banking & Market Finance", "ENCG"),
+               ("Master's in Applied Economics & Finance", "Université Hassan II"), ("Master's in Actuarial Science & Finance", "INSEA")]
 CITIES = ["Casablanca", "Rabat", "Tangier", "Marrakech", "Fes", "Agadir", "Meknes", "Oujda", "Tetouan", "Kenitra"]
 ABROAD = ["Paris", "Lyon", "Montreal", "Madrid", "Brussels", "Dubai"]
 SCHOOLS = [("Engineering Degree, Computer Science", "EMSI"), ("Engineering Degree, Software Engineering", "ENSIAS"),
@@ -119,7 +122,7 @@ def make_cv(idx: int, person: dict, seed: int) -> dict:
     contact = "\n".join([f"{city}, {country}", phone, f"{handle}@example.com", f"github.com/{handle}-dev", f"{handle}.example.dev"])
 
     level = ["student", "junior", "mid"][(idx - 1) % 3] if idx % 7 else "student"
-    degree, school = SCHOOLS[rng.randrange(len(SCHOOLS))]
+    degree, school = (FIN_SCHOOLS if domain == "finance" else SCHOOLS)[rng.randrange(6 if domain == "finance" else len(SCHOOLS))]
     spec = theme.get("spec", theme["headline"].split(" & ")[0])
     grad = {"student": 2027, "junior": rng.choice([2024, 2025]), "mid": rng.choice([2019, 2020, 2021])}[level]
     yrs = {"student": 0, "junior": 2026 - grad, "mid": 2026 - grad}[level]
@@ -132,7 +135,7 @@ def make_cv(idx: int, person: dict, seed: int) -> dict:
     projects = []
     for name_fmt, desc_fmt, stack, slots in theme["patterns"]:
         vals = slots[slot % len(slots)]
-        title = name_fmt.format(*vals).replace("-", " ") if False else name_fmt.format(*vals)
+        title = name_fmt.format(*vals)
         desc = fill(desc_fmt.format(*vals), rng)
         projects.append(f"{title} — {desc} {stack}.")
 
@@ -159,7 +162,7 @@ def make_cv(idx: int, person: dict, seed: int) -> dict:
         experience = entry(primary, f"Jan {grad + 3}", "Present", domain) + "\n" + entry(secondary, f"Sep {grad}", f"Dec {grad + 2}", domain)
         pfe = ""
 
-    education = f"{degree} | {school}, {rng.choice(CITIES)} | {grad - 5} – {grad}\nSpecialization: {spec}"
+    education = f"{degree} | {school}, {city if country == 'Morocco' else 'Casablanca'} | {grad - 5} – {grad}\nSpecialization: {spec}"
     if level != "student":
         education += f"\nGraduated with honours · thesis on {focus.split(',')[0]}"
 
@@ -168,6 +171,10 @@ def make_cv(idx: int, person: dict, seed: int) -> dict:
     skills = "\n".join(f"{label}: {items}" for label, items in theme["skills"])
     langs = "\n".join(rng.choice(LANG_SETS))
     profile = f"{rng.choice(OPENERS[level]).format(focus=focus, spec=spec, yrs=max(yrs, 1), grad=grad)} {GOALS[level].format(pfe=pfe)}"
+    if domain == "finance":
+        for a, b in (("Engineering student", "Finance student"), ("Engineer", "Professional"), ("engineer", "professional"),
+                     ("technical leadership", "team leadership")):
+            profile = profile.replace(a, b)
     headline = theme["headline"]
     style = STYLES[(idx - 1) % len(STYLES)]
 
@@ -187,7 +194,7 @@ def render(args: tuple[dict, str, bool]) -> dict:
     rec = {**cv, "text": text}
     if pdf:
         data, pages = build_resume(style=cv["style"], **{k: cv[k] for k in FIELDS})
-        path = Path(out) / "pdf" / f"{cv['id']}_{cv['domain']}_{cv['style']}.pdf"
+        path = Path(out) / f"{cv['id']}_{cv['domain']}_{cv['theme']}.pdf"
         path.write_bytes(data)
         rec.update(pdf=str(path.relative_to(out)), pages=pages)
     return rec
@@ -220,7 +227,7 @@ def main() -> None:
     if a.only:
         cvs = [c for c in cvs if int(c["id"][3:]) in a.only]
     out = Path(a.out)
-    (out / "pdf").mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     jobs = [(c, str(out), not a.no_pdf) for c in cvs]
     with ProcessPoolExecutor(a.workers) as pool:
         recs = list(pool.map(render, jobs))

@@ -25,7 +25,7 @@ AI_THEMES = [
             ("{0} sentiment analysis engine", "Fine-tuned a transformer on [k]k {1} to classify sentiment and aspects, reaching [p]% macro-F1.", "PyTorch, Transformers, FastAPI",
              [("Darija", "social-media comments"), ("Arabic news", "news headlines"), ("E-commerce", "product reviews")]),
             ("{0} named-entity recognizer", "Trained a token-classification model extracting {1} from unstructured text with [p]% entity-level F1.", "spaCy, Transformers, Label Studio",
-             [("Legal", "parties, dates and clauses from contracts"), ("Clinical", "drugs, dosages and diagnoses from notes"), ("Recruitment", "skills, employers and degrees from resumes")]),
+             [("Legal", "contract parties, dates and clauses"), ("Clinical", "drugs, dosages and diagnoses"), ("Recruitment", "skills, employers and degrees")]),
             ("{0} summarization pipeline", "Built an abstractive summarizer for {1}, cutting reading time by [p]% in user tests.", "BART, PyTorch, Streamlit",
              [("Meeting", "call-center transcripts"), ("Court-ruling", "court rulings"), ("Scientific-abstract", "research papers")]),
             ("{0} translation assistant", "Fine-tuned a seq2seq model for {1} translation, then served it behind a REST API at [m] ms median latency.", "MarianMT, ONNX, FastAPI",
@@ -223,7 +223,7 @@ AI_THEMES = [
             ("{0} sound classifier", "Classified {1} from spectrograms with [p]% accuracy on a field-recorded set.", "librosa, CNN, TFLite",
              [("Machinery-fault", "machinery faults"), ("Bird-species", "bird species"), ("Cough-pattern", "cough patterns")]),
         ],
-        certs=[("Sequence Models", "DeepLearning.AI, 2024"), ("Audio Signal Processing for Music Applications", "UPF & Stanford, 2024"), ("Speech Recognition Workshop", "Interspeech Student Track, 2025"),
+        certs=[("Speech Recognition with Deep Learning", "Coursera, 2024"), ("Audio Signal Processing for Music Applications", "UPF & Stanford, 2024"), ("Speech Recognition Workshop", "Interspeech Student Track, 2025"),
                ("Deep Learning for Audio with Python", "Valerio Velardo, 2025"), ("Practical Deep Learning", "fast.ai, 2024"), ("Embedded ML with TinyML", "Harvard & edX, 2025"),
                ("Natural Language Processing in Action", "Manning Live, 2024"), ("Hugging Face Audio Course", "Hugging Face, 2025"), ("Digital Signal Processing", "EPFL, 2024")],
         exps=[
