@@ -26,6 +26,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from app.cv.builder import PICKABLE_STYLES, build_resume  # noqa: E402
 from cvdata.data_ai import AI_THEMES  # noqa: E402
 
+from cvdata.data_ai2 import AI_THEMES_2  # noqa: E402
+from cvdata.data_cyber2 import CYBER_THEMES_2  # noqa: E402
+from cvdata.data_finance2 import FINANCE_THEMES_2  # noqa: E402
+
 try:  # added as the other domains are written
     from cvdata.data_cyber import CYBER_THEMES  # noqa: E402
 except ImportError:
@@ -39,15 +43,26 @@ STYLES = (*PICKABLE_STYLES, "bold")
 
 MALE = ["Yassir", "Omar", "Hamza", "Anas", "Mehdi", "Ayoub", "Karim", "Reda", "Ilyas", "Zakaria", "Adam", "Walid",
         "Soufiane", "Amine", "Tariq", "Hicham", "Bilal", "Nabil", "Othmane", "Rayan", "Lucas", "Mateo", "Daniel",
-        "Samir", "Youssef"]
+        "Samir", "Youssef",
+        "Idriss", "Marouane", "Haitam", "Salim", "Fouad", "Abdelilah", "Mourad", "Jawad", "Yahya", "Taha", "Saad",
+        "Elias", "Nicolas", "Hugo", "Rachid", "Brahim", "Said", "Moncef", "Anouar", "Ismail", "Zakariae", "Oussama",
+        "Khalid", "Driss", "Noureddine"]
 FEMALE = ["Salma", "Imane", "Nora", "Hajar", "Meryem", "Ghita", "Lina", "Sara", "Kenza", "Aya", "Rania", "Zineb",
           "Noura", "Yasmine", "Soukaina", "Hind", "Chaimae", "Lamia", "Maya", "Sofia", "Camille", "Inès",
-          "Fatima-Zahra", "Dounia", "Amal"]
+          "Fatima-Zahra", "Dounia", "Amal",
+          "Oumaima", "Btissam", "Khadija", "Asmae", "Wiam", "Ikram", "Siham", "Houda", "Majda", "Nada", "Rim", "Jihane",
+          "Leila", "Manal", "Chaima", "Sanae", "Widad", "Laila", "Mouna", "Abir", "Nissrine", "Ibtissam", "Malak",
+          "Selma", "Hasna"]
 LAST = ["Benali", "El Idrissi", "Tazi", "Alaoui", "Berrada", "Chraibi", "Lahlou", "Fassi", "Bennani", "Ouazzani",
         "Skalli", "Amrani", "Zniber", "Kettani", "Mansouri", "Naciri", "Slaoui", "Benjelloun", "Haddad", "Cherkaoui",
         "El Fassi", "Rhazi", "Belkadi", "Sebti", "Guessous", "Tahiri", "Lamrani", "Bouzid", "Jabri", "Hajji",
         "Mernissi", "Filali", "Ziani", "Ghazali", "Daoudi", "Kabbaj", "Sqalli", "Boukhari", "El Mahdi", "Iraqi",
-        "Moussaoui", "Rifai", "Karimi", "Lakhdar", "Bensouda", "Temsamani", "Azzouzi", "Oukhouya", "Merini", "Hamdaoui"]
+        "Moussaoui", "Rifai", "Karimi", "Lakhdar", "Bensouda", "Temsamani", "Azzouzi", "Oukhouya", "Merini", "Hamdaoui",
+        "Belhaj", "Chafik", "Dahbi", "El Amrani", "El Khatib", "Fahmi", "Ghannam", "Hilali", "Idrissi Kaitouni", "Jebbari",
+        "Kadiri", "Lazrak", "Maaroufi", "Nejjar", "Ouahbi", "Qadiri", "Raji", "Sahli", "Tounsi", "Wahbi",
+        "Yacoubi", "Zaki", "Abouzaid", "Bakkali", "Charif", "Drissi", "El Ouafi", "Fennich", "Gharbi", "Hassani",
+        "Ibrahimi", "Jouahri", "Kharbouch", "Lahrichi", "Marrakchi", "Nouri", "Ouled", "Sbihi", "Qorchi", "Rouissi",
+        "Alami", "Bouabid", "Cherif", "Doukkali", "Ennaji", "Fikri", "Guerraoui", "Hamidi", "Imrani", "Janati"]
 FIN_SCHOOLS = [("Master's in Finance", "ISCAE"), ("Master's in Financial Engineering", "Université Mohammed V"),
                ("Master's in Accounting, Audit & Finance", "ENCG"), ("Master's in Banking & Market Finance", "ENCG"),
                ("Master's in Applied Economics & Finance", "Université Hassan II"), ("Master's in Actuarial Science & Finance", "INSEA")]
@@ -102,8 +117,10 @@ def flatten(themes: list[dict], domain: str) -> list[dict]:
     return people
 
 
-def build_people() -> list[dict]:
-    return flatten(AI_THEMES, "ai") + flatten(CYBER_THEMES, "cyber") + flatten(FINANCE_THEMES, "finance")
+def build_people(batch: int = 1) -> list[dict]:
+    if batch == 1:
+        return flatten(AI_THEMES, "ai") + flatten(CYBER_THEMES, "cyber") + flatten(FINANCE_THEMES, "finance")
+    return flatten(AI_THEMES_2, "ai") + flatten(CYBER_THEMES_2, "cyber") + flatten(FINANCE_THEMES_2, "finance")
 
 
 def make_cv(idx: int, person: dict, seed: int) -> dict:
@@ -123,7 +140,12 @@ def make_cv(idx: int, person: dict, seed: int) -> dict:
 
     level = ["student", "junior", "mid"][(idx - 1) % 3] if idx % 7 else "student"
     degree, school = (FIN_SCHOOLS if domain == "finance" else SCHOOLS)[rng.randrange(6 if domain == "finance" else len(SCHOOLS))]
-    spec = theme.get("spec", theme["headline"].split(" & ")[0])
+    if "spec" in theme:
+        spec = theme["spec"]
+    elif theme in AI_THEMES:
+        spec = theme["headline"].split(" & ")[0]  # batch 1 wording, kept as is
+    else:
+        spec = re.sub(r" (Engineer|Scientist|Data Scientist)$", "", theme["headline"])
     grad = {"student": 2027, "junior": rng.choice([2024, 2025]), "mid": rng.choice([2019, 2020, 2021])}[level]
     yrs = {"student": 0, "junior": 2026 - grad, "mid": 2026 - grad}[level]
     focus = theme["focus"]
@@ -215,15 +237,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dataset")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--batch", type=int, default=1, choices=(1, 2), help="1 = first 50 CVs, 2 = 50 different ones")
     ap.add_argument("--only", type=int, nargs="*", help="build only these 1-based CV numbers")
     ap.add_argument("--no-pdf", action="store_true")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     a = ap.parse_args()
 
-    people = build_people()
-    cvs = [make_cv(i, p, a.seed) for i, p in enumerate(people, 1)]
+    first = build_people(1)
+    cvs = [make_cv(i, p, a.seed) for i, p in enumerate(first, 1)]
+    if a.batch == 2:
+        cvs += [make_cv(i, p, a.seed) for i, p in enumerate(build_people(2), len(first) + 1)]
     if not a.only:
-        validate(cvs)
+        validate(cvs)  # uniqueness is checked across every batch generated
+    if a.batch == 2:
+        cvs = [c for c in cvs if int(c["id"][3:]) > len(first)]
     if a.only:
         cvs = [c for c in cvs if int(c["id"][3:]) in a.only]
     out = Path(a.out)
