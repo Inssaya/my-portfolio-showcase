@@ -1,9 +1,10 @@
-# Synthetic CV dataset (50 CVs)
+# Synthetic CV dataset: 100 CVs (60 AI, 20 cybersecurity, 20 finance)
 
-- 30 AI/Data Science, 10 Cybersecurity, 10 Finance; 25 female / 25 male
-- levels: student (PFE seekers), junior, mid; 9 visual styles
-- every CV has its own projects, certificates and experience entries (checked for duplicates)
-- `cvs.jsonl`: one record per CV with all structured fields + plain `text` (training data)
-- all people, employers, phones and e-mails are fictional
+All people, e-mails (@example.com), phones and employers are FICTIONAL test data.
 
-Regenerate on CPU: `python cv-service/scripts/generate_cv_dataset.py --out cv-dataset`
+- `*.pdf` named `<domain>-<speciality>__<first-last>__<email>__<phone>.pdf`
+- `accounts.csv`: one row per CV with what is needed to register a test candidate (name, e-mail, phone, location, job title, speciality, level)
+- `cvs.jsonl`: full structured fields + plain text per CV (for training / checking results)
+
+Note: @example.com cannot receive mail. If the app requires e-mail verification, replace the e-mail column with plus-addresses of a real test inbox.
+Regenerate: `python cv-service/scripts/generate_cv_dataset.py --batch 1|2 --out <dir>` then `python cv-service/scripts/finalize_dataset.py <dir1> <dir2> cv-dataset`
