@@ -1,0 +1,3 @@
+# Étape 1.1 : connexion à la base. Les autres paquets seront ajoutés étape par étape.
+psycopg2-binary
+pgvector
