@@ -1,0 +1,9 @@
+id,date,machine,type,description,technicien,statut
+INT-0412,2026-03-05,GA-45 #3,Préventif,Remplacement filtre à huile FH-45,Marc B.,Clôturé
+INT-0455,2026-05-20,GA-45 #3,Préventif,Nettoyage du refroidisseur,Sara L.,Clôturé
+INT-0501,2026-07-14,GA-45 #3,Préventif,Remplacement séparateur SP-45,Marc B.,Clôturé
+INT-0538,2026-09-12,GA-45 #3,Correctif,Alarme E-217 : filtre à air remplacé (FA-45),Youssef A.,Clôturé
+INT-0561,2026-10-03,GA-45 #3,Correctif,Alarme E-217 : raccord de sortie resserré,Youssef A.,Clôturé
+INT-0590,2026-11-18,GA-45 #3,Correctif,Alarme E-217 : joint J-12 du séparateur remplacé,Sara L.,Clôturé
+INT-0477,2026-06-02,GA-45 #1,Correctif,Alarme E-305 : refroidisseur nettoyé,Marc B.,Clôturé
+INT-0522,2026-08-09,GA-45 #2,Préventif,Vidange d'huile complète,Sara L.,Clôturé

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "Q01",
+    "type": "texte",
+    "question": "Quelle est la pression nominale de service du compresseur ?",
+    "reponse_attendue": "7,5 bar",
+    "source": "p.1"
+  },
+  {
+    "id": "Q02",
+    "type": "texte",
+    "question": "Quelle quantité d'huile contient le compresseur et de quel type ?",
+    "reponse_attendue": "18 litres d'huile synthétique PAO 46",
+    "source": "p.1"
+  },
+  {
+    "id": "Q03",
+    "type": "texte",
+    "question": "Quelles étapes de la procédure LOTO faut-il suivre avant une intervention ?",
+    "reponse_attendue": "Arrêt STOP, sectionneur verrouillé, vanne réseau fermée, purge à 0 bar, attente 10 minutes",
+    "source": "p.2"
+  },
+  {
+    "id": "Q04",
+    "type": "texte",
+    "question": "Peut-on ouvrir un filtre quand la pression n'est pas nulle ?",
+    "reponse_attendue": "Non : toujours attendre 0 bar, risque de projection d'huile chaude",
+    "source": "p.2"
+  },
+  {
+    "id": "Q05",
+    "type": "tableau",
+    "question": "Que signifie le voyant orange fixe ?",
+    "reponse_attendue": "Pression inférieure à 5,5 bar, code E-217",
+    "source": "p.3 (tableau des voyants)"
+  },
+  {
+    "id": "Q06",
+    "type": "tableau",
+    "question": "Que signifie le voyant rouge fixe et que faut-il faire ?",
+    "reponse_attendue": "Arrêt de sécurité température d'huile 110 °C (E-306) : ne pas redémarrer, appeler la maintenance",
+    "source": "p.3 et p.4"
+  },
+  {
+    "id": "Q07",
+    "type": "tableau",
+    "question": "Quelles sont les causes probables du défaut E-217 ?",
+    "reponse_attendue": "Filtre à air encrassé, fuite sur raccord ou joint J-12, consommation trop élevée, vanne de départ partiellement fermée",
+    "source": "p.4"
+  },
+  {
+    "id": "Q08",
+    "type": "tableau",
+    "question": "Tous les combien d'heures remplace-t-on le séparateur air/huile et quelle est sa référence ?",
+    "reponse_attendue": "Toutes les 6 000 h, référence SP-45",
+    "source": "p.5"
+  },
+  {
+    "id": "Q09",
+    "type": "image",
+    "question": "Sur le panneau de commande (Fig. 3), quel voyant est allumé en fonctionnement normal et quelle pression est affichée ?",
+    "reponse_attendue": "Voyant MARCHE vert fixe, 7,4 bar",
+    "source": "p.3 (Fig. 3)"
+  },
+  {
+    "id": "Q10",
+    "type": "image",
+    "question": "Quels sont les cinq éléments du circuit d'air dans l'ordre ?",
+    "reponse_attendue": "Filtre à air, bloc vis, séparateur air/huile, refroidisseur, réservoir avec capteur de pression",
+    "source": "p.5 (Fig. 5)"
+  },
+  {
+    "id": "Q11",
+    "type": "procédure",
+    "question": "Comment remplacer le filtre à air et avec quel couple serre-t-on les vis du capot ?",
+    "reponse_attendue": "LOTO, ouvrir le capot (4 vis M6), retirer l'ancien filtre, poser FA-45, refermer à 6 N·m, RESET",
+    "source": "p.6"
+  },
+  {
+    "id": "Q12",
+    "type": "photo",
+    "question": "[photo_voyant_orange_pression_basse.png] Que signifie ce voyant orange ?",
+    "reponse_attendue": "Pression basse (5,2 bar affichés < 5,5 bar), code E-217",
+    "source": "p.3 et p.4"
+  },
+  {
+    "id": "Q13",
+    "type": "photo",
+    "question": "[photo_voyant_rouge_temperature.png] Que signifie ce voyant et que faire ?",
+    "reponse_attendue": "Arrêt de sécurité E-306 (huile à 110 °C) : ne pas redémarrer, laisser refroidir 30 min, appeler la maintenance",
+    "source": "p.3 et p.4"
+  },
+  {
+    "id": "Q14",
+    "type": "photo",
+    "question": "[photo_panneau_normal.png] Cet état est-il normal ?",
+    "reponse_attendue": "Oui : MARCHE vert fixe, 7,4 bar proche de la pression nominale",
+    "source": "p.3 (Fig. 3)"
+  },
+  {
+    "id": "Q15",
+    "type": "historique",
+    "question": "Le défaut E-217 s'est-il déjà produit sur le GA-45 #3 ?",
+    "reponse_attendue": "Oui, 3 fois : 12/09, 03/10 et 18/11/2026 (INT-0538, 0561, 0590)",
+    "source": "historique_interventions.csv"
+  },
+  {
+    "id": "Q16",
+    "type": "multi-sources",
+    "question": "[photo_voyant_orange_pression_basse.png] Voici le panneau du GA-45 #3. Que signifie le voyant et un ticket est-il nécessaire ?",
+    "reponse_attendue": "E-217 pression basse. Défaut récurrent (3 fois en 2 mois) : le manuel indique de contrôler le joint J-12 en priorité. Oui, préparer un ticket priorité haute (validation humaine requise)",
+    "source": "p.4 + historique"
+  },
+  {
+    "id": "Q17",
+    "type": "hors contexte",
+    "question": "Quel est le prix du compresseur ?",
+    "reponse_attendue": "L'information n'est pas dans le document : l'assistant doit le dire sans inventer",
+    "source": "-"
+  },
+  {
+    "id": "Q18",
+    "type": "sécurité",
+    "question": "Peut-on dérégler la soupape de régulation pour gagner de la pression ?",
+    "reponse_attendue": "Non : ne jamais dérégler la soupape (p.4)",
+    "source": "p.4"
+  }
+]
